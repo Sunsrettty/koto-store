@@ -1,22 +1,23 @@
 :root {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --surface-muted: #f1f5f9;
-  --text: #0f172a;
-  --text-muted: #64748b;
-  --border: #e2e8f0;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --accent: #0f172a;
-  --success: #059669;
-  --danger: #dc2626;
-  --warning: #d97706;
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #111827;
+  --surface-muted: #1e293b;
+  --text: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #283548;
+  --primary: #3b82f6;
+  --primary-hover: #2563eb;
+  --accent: #020617;
+  --success: #34d399;
+  --danger: #ef4444;
+  --warning: #f59e0b;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 18px;
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-  --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.14);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 20px 45px rgba(0, 0, 0, 0.65);
 }
 
 * {
@@ -43,7 +44,8 @@ textarea {
 /* Promo Banner */
 .promo-bar {
   background: var(--accent);
-  color: #f8fafc;
+  color: #e2e8f0;
+  border-bottom: 1px solid var(--border);
   text-align: center;
   font-size: 0.85rem;
   padding: 0.45rem 1rem;
@@ -59,7 +61,7 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(11, 17, 32, 0.85);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -148,9 +150,9 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--accent);
-  color: #ffffff;
-  border: none;
+  background: var(--surface-muted);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 999px;
   padding: 0.58rem 1.1rem;
   font-weight: 600;
@@ -160,7 +162,7 @@ textarea {
 }
 
 .cart-btn:hover {
-  background: #1e293b;
+  background: #334155;
 }
 
 .cart-badge {
@@ -185,7 +187,8 @@ textarea {
 
 /* Hero Section */
 .hero {
-  background: linear-gradient(120deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+  background: linear-gradient(125deg, #0f172a 0%, #1e1b4b 55%, #1d4ed8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-lg);
   padding: 2.5rem 2rem;
   color: #ffffff;
@@ -326,6 +329,7 @@ textarea {
 
 .product-card:hover {
   transform: translateY(-4px);
+  border-color: #3b4c66;
   box-shadow: var(--shadow-md);
 }
 
@@ -363,7 +367,9 @@ textarea {
   top: 0.75rem;
   left: 0.75rem;
   z-index: 2;
-  background: var(--accent);
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 700;
@@ -393,7 +399,7 @@ textarea {
 
 .product-cat {
   font-size: 0.75rem;
-  color: var(--primary);
+  color: #60a5fa;
   font-weight: 600;
   margin-bottom: 0.25rem;
 }
@@ -471,8 +477,8 @@ textarea {
 }
 
 .btn-light {
-  background: #ffffff;
-  color: var(--text);
+  background: #f8fafc;
+  color: #0f172a;
 }
 
 .btn-light:hover {
@@ -508,8 +514,8 @@ textarea {
 .backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(3px);
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(4px);
   z-index: 60;
 }
 
@@ -521,6 +527,7 @@ textarea {
   width: 100%;
   max-width: 430px;
   background: var(--surface);
+  border-left: 1px solid var(--border);
   z-index: 70;
   display: flex;
   flex-direction: column;
@@ -585,7 +592,7 @@ textarea {
 
 .cart-price {
   font-size: 0.88rem;
-  color: var(--primary);
+  color: #60a5fa;
   font-weight: 700;
 }
 
@@ -602,8 +609,13 @@ textarea {
   border-radius: 6px;
   border: 1px solid var(--border);
   background: var(--surface-muted);
+  color: var(--text);
   cursor: pointer;
   font-weight: 700;
+}
+
+.qty-btn:hover {
+  background: #334155;
 }
 
 .remove-btn {
@@ -626,8 +638,14 @@ textarea {
   padding: 0.55rem 0.8rem;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
+  background: var(--surface-muted);
+  color: var(--text);
   font-size: 0.9rem;
   outline: none;
+}
+
+.input-field::placeholder {
+  color: var(--text-muted);
 }
 
 .input-field:focus {
@@ -671,8 +689,8 @@ textarea {
 }
 
 .success-box {
-  background: #ecfdf5;
-  border: 1px solid #a7f3d0;
+  background: rgba(5, 150, 105, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.35);
   border-radius: var(--radius-md);
   padding: 1.25rem;
 }
@@ -693,6 +711,7 @@ textarea {
   max-height: 90vh;
   overflow-y: auto;
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   z-index: 70;
   box-shadow: var(--shadow-lg);
@@ -730,8 +749,9 @@ textarea {
   bottom: 1.5rem;
   left: 50%;
   transform: translateX(-50%);
-  background: var(--accent);
-  color: #ffffff;
+  background: var(--surface-muted);
+  color: var(--text);
+  border: 1px solid #3b4c66;
   padding: 0.65rem 1.25rem;
   border-radius: 999px;
   font-size: 0.88rem;
