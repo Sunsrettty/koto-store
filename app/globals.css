@@ -332,15 +332,30 @@ textarea {
 .product-visual {
   position: relative;
   height: 190px;
+  overflow: hidden;
   display: grid;
   place-items: center;
   cursor: pointer;
+}
+
+.product-ai-img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.product-card:hover .product-ai-img {
+  transform: scale(1.04);
 }
 
 .product-badge {
   position: absolute;
   top: 0.75rem;
   left: 0.75rem;
+  z-index: 2;
   background: var(--accent);
   color: #ffffff;
   font-size: 0.72rem;
@@ -353,6 +368,7 @@ textarea {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
+  z-index: 2;
   background: var(--danger);
   color: #ffffff;
   font-size: 0.72rem;
@@ -545,6 +561,7 @@ textarea {
   width: 64px;
   height: 64px;
   border-radius: var(--radius-sm);
+  overflow: hidden;
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -685,6 +702,7 @@ textarea {
 .modal-visual {
   height: 240px;
   border-radius: var(--radius-md);
+  overflow: hidden;
   display: grid;
   place-items: center;
 }
