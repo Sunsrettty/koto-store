@@ -293,7 +293,15 @@ export default function StorePage() {
                     {discountPct > 0 && (
                       <span className="product-discount">-{discountPct}%</span>
                     )}
-                    <ProductIcon type={product.icon} size={84} color={product.color} />
+                    {product.image ? (
+                      <img
+                        src={product.image}
+                        alt={product.name}
+                        className="product-img"
+                      />
+                    ) : (
+                      <ProductIcon type={product.icon} size={84} color={product.color} />
+                    )}
                   </div>
 
                   <div className="product-body">
@@ -353,11 +361,19 @@ export default function StorePage() {
                 className="modal-visual"
                 style={{ background: selectedProduct.bgAccent }}
               >
-                <ProductIcon
-                  type={selectedProduct.icon}
-                  size={112}
-                  color={selectedProduct.color}
-                />
+                {selectedProduct.image ? (
+                  <img
+                    src={selectedProduct.image}
+                    alt={selectedProduct.name}
+                    className="product-img"
+                  />
+                ) : (
+                  <ProductIcon
+                    type={selectedProduct.icon}
+                    size={112}
+                    color={selectedProduct.color}
+                  />
+                )}
               </div>
               <div>
                 <span className="product-cat">{selectedProduct.category}</span>
@@ -471,7 +487,15 @@ export default function StorePage() {
                         className="cart-thumb"
                         style={{ background: item.bgAccent }}
                       >
-                        <ProductIcon type={item.icon} size={36} color={item.color} />
+                        {item.image ? (
+                          <img
+                            src={item.image}
+                            alt={item.name}
+                            className="product-img"
+                          />
+                        ) : (
+                          <ProductIcon type={item.icon} size={36} color={item.color} />
+                        )}
                       </div>
                       <div className="cart-info">
                         <h4>{item.name}</h4>
