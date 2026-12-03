@@ -382,7 +382,7 @@ export default function StorePage() {
                   <span>★ {selectedProduct.rating}</span> ({selectedProduct.reviews} รีวิว) •
                   คงเหลือ {selectedProduct.stock} ชิ้น
                 </div>
-                <p style={{ fontSize: "0.92rem", color: "#475569" }}>
+                <p style={{ fontSize: "0.92rem", color: "var(--text-muted)" }}>
                   {selectedProduct.description}
                 </p>
                 <ul className="spec-list">
@@ -436,7 +436,7 @@ export default function StorePage() {
                   <p style={{ fontSize: "0.9rem", marginBottom: "0.5rem" }}>
                     หมายเลขคำสั่งซื้อ: <strong>{orderReceipt.orderId}</strong>
                   </p>
-                  <p style={{ fontSize: "0.85rem", color: "#475569", marginBottom: "0.75rem" }}>
+                  <p style={{ fontSize: "0.85rem", color: "var(--text-muted)", marginBottom: "0.75rem" }}>
                     สถานะ: {orderReceipt.status}
                     <br />
                     ผู้รับ: {orderReceipt.customer.name} ({orderReceipt.customer.phone})
@@ -550,7 +550,7 @@ export default function StorePage() {
                       <span>{formatPrice(subtotal)}</span>
                     </div>
                     {discount > 0 && (
-                      <div className="summary-row" style={{ color: "#059669" }}>
+                      <div className="summary-row" style={{ color: "var(--success)" }}>
                         <span>ส่วนลด ({appliedPromo})</span>
                         <span>-{formatPrice(discount)}</span>
                       </div>
